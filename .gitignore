@@ -1,0 +1,22 @@
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Compiled Java files
+out/
+*.class
+
+# Java build output
+target/
+
+# Local database configuration and credentials
+database.properties
+**/database.properties
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
