@@ -128,12 +128,30 @@ public class Event {
     }
 
     public void setStartDate(LocalDateTime startDate) {
-        validateEventDates(startDate, this.endDate);
+        if (startDate == null) {
+            throw new IllegalArgumentException(
+                    "Start date must not be null.");
+        }
+
+        if (this.endDate != null && !this.endDate.isAfter(startDate)) {
+            throw new IllegalArgumentException(
+                    "Start date must be before end date.");
+        }
+
         this.startDate = startDate;
     }
 
     public void setEndDate(LocalDateTime endDate) {
-        validateEventDates(this.startDate, endDate);
+        if (endDate == null) {
+            throw new IllegalArgumentException(
+                    "End date must not be null.");
+        }
+
+        if (this.startDate != null && !endDate.isAfter(this.startDate)) {
+            throw new IllegalArgumentException(
+                    "End date must be after start date.");
+        }
+
         this.endDate = endDate;
     }
 
@@ -157,23 +175,6 @@ public class Event {
         if (eventName.trim().length() > 150) {
             throw new IllegalArgumentException(
                     "Event name cannot exceed 150 characters.");
-        }
-    }
-
-    private void validateEventDates(LocalDateTime startDate,
-                                    LocalDateTime endDate) {
-
-        if (startDate == null || endDate == null) {
-            if (startDate != null || endDate != null) {
-                return;
-            }
-
-            return;
-        }
-
-        if (!endDate.isAfter(startDate)) {
-            throw new IllegalArgumentException(
-                    "End date must be after start date.");
         }
     }
 
@@ -204,6 +205,19 @@ public class Event {
 
     public void complete() {
         eventStatus = EventStatus.COMPLETED;
+    }
+
+    public void reschedule(LocalDateTime newStartDate, LocalDateTime newEndDate) {
+        if (newStartDate == null || newEndDate == null) {
+            throw new IllegalArgumentException("Dates must not be null.");
+        }
+
+        if (!newEndDate.isAfter(newStartDate)) {
+            throw new IllegalArgumentException("End date must be after start date.");
+        }
+
+        this.startDate = newStartDate;
+        this.endDate = newEndDate;
     }
 
     // Object Methods
